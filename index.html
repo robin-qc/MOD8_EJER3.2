@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio de Tema - Dark/Light Mode</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Agregar Font Awesome para iconos profesionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1><i class="fas fa-palette"></i> Cambio de Tema Inteligente</h1>
+                <p class="subtitle">Una implementación profesional de modo claro/oscuro</p>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggle-wrapper">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+                        <span class="icon">🌙</span>
+                        <span class="theme-label">Modo Oscuro</span>
+                    </button>
+                    <button id="systemThemeBtn" class="system-theme-btn" aria-label="Usar tema del sistema">
+                        <i class="fas fa-desktop"></i>
+                    </button>
+                </div>
+                <div class="theme-indicator">
+                    <span class="indicator-dot" id="themeIndicator"></span>
+                    <span id="currentTheme">Claro</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-moon"></i> Modo Oscuro / Claro</h2>
+                    <div class="theme-preview">
+                        <div class="preview-light"></div>
+                        <div class="preview-dark"></div>
+                    </div>
+                </div>
+                <p>Una implementación profesional y accesible del cambio de tema entre modo claro y oscuro usando JavaScript, CSS Variables y localStorage para persistencia.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-save"></i>
+                        </div>
+                        <h3>Persistencia Inteligente</h3>
+                        <p>Tu preferencia se guarda automáticamente y se sincroniza entre sesiones</p>
+                        <div class="feature-status" id="storageStatus">
+                            <i class="fas fa-check-circle"></i> LocalStorage activo
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Transiciones Suaves</h3>
+                        <p>Animaciones fluidas y cambios graduales entre temas</p>
+                        <div class="slider-container">
+                            <label for="transitionSpeed">Velocidad:</label>
+                            <input type="range" id="transitionSpeed" min="100" max="1000" value="300" class="speed-slider">
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Rendimiento Óptimo</h3>
+                        <p>Cambio instantáneo sin recargar la página, optimizado para todos los dispositivos</p>
+                        <div class="performance-badge">
+                            <i class="fas fa-rocket"></i> Alta eficiencia
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theme-controls">
+                    <button class="btn secondary" id="toggleAnimations">
+                        <i class="fas fa-play-circle"></i> Alternar animaciones
+                    </button>
+                    <button class="btn secondary" id="resetTheme">
+                        <i class="fas fa-redo"></i> Restablecer preferencias
+                    </button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><i class="fas fa-code"></i> Código de Ejemplo</h2>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>script.js</span>
+                        <button class="copy-btn" id="copyCodeBtn">
+                            <i class="far fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                    <pre><code>// JavaScript para cambiar tema con persistencia
+const toggleTheme = () => {
+    document.body.classList.toggle('dark-mode');
+    
+    // Actualizar variable CSS personalizada para transiciones
+    document.documentElement.style.setProperty(
+        '--transition-speed', 
+        `${transitionSpeed}ms`
+    );
+    
+    // Guardar preferencia en localStorage
+    localStorage.setItem('theme', 
+        document.body.classList.contains('dark-mode') 
+        ? 'dark' : 'light'
+    );
+    
+    // Actualizar interfaz
+    updateThemeUI();
+};
+
+// Detectar preferencia del sistema
+const systemThemeDetector = () => {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    // Aplicar tema del sistema si no hay preferencia guardada
+    if (!localStorage.getItem('theme')) {
+        if (prefersDark.matches) {
+            document.body.classList.add('dark-mode');
+        }
+    }
+    
+    // Escuchar cambios en el tema del sistema
+    prefersDark.addEventListener('change', (e) => {
+        if (localStorage.getItem('theme') === 'auto') {
+            document.body.classList.toggle('dark-mode', e.matches);
+            updateThemeUI();
+        }
+    });
+};</code></pre>
+                </div>
+                
+                <div class="api-reference">
+                    <h3><i class="fas fa-book"></i> API del Navegador Utilizada</h3>
+                    <ul>
+                        <li><code>localStorage</code> - Para persistencia de datos</li>
+                        <li><code>matchMedia('(prefers-color-scheme: dark)')</code> - Detección de tema del sistema</li>
+                        <li><code>CSS Custom Properties</code> - Variables CSS para temas dinámicos</li>
+                        <li><code>classList API</code> - Manipulación eficiente de clases</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h3>100%</h3>
+                    <p>JavaScript Puro</p>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p>Variables Modernas</p>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive</h3>
+                    <p>Totalmente Adaptativo</p>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Rendimiento</h3>
+                    <p>Optimizado para velocidad</p>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 98%;"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2><i class="fas fa-sliders-h"></i> Personalización Avanzada</h2>
+                <div class="customization">
+                    <div class="customization-item">
+                        <label for="accentColor">Color de acento:</label>
+                        <input type="color" id="accentColor" value="#667eea" class="color-picker">
+                    </div>
+                    <div class="customization-item">
+                        <label for="contrastLevel">Contraste:</label>
+                        <input type="range" id="contrastLevel" min="1" max="5" value="3" class="contrast-slider">
+                    </div>
+                    <div class="customization-item">
+                        <label for="fontSize">Tamaño de texto:</label>
+                        <select id="fontSize" class="font-size-selector">
+                            <option value="small">Pequeño</option>
+                            <option value="medium" selected>Mediano</option>
+                            <option value="large">Grande</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn primary" id="savePreferences">
+                    <i class="fas fa-save"></i> Guardar preferencias
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Información</h4>
+                    <p>Presiona el botón en el header o usa el atajo <kbd>Ctrl</kbd> + <kbd>D</kbd> para cambiar el tema.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-cogs"></i> Funcionalidades</h4>
+                    <ul>
+                        <li>Persistencia de preferencias</li>
+                        <li>Detección de tema del sistema</li>
+                        <li>Personalización avanzada</li>
+                        <li>Totalmente accesible</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-keyboard"></i> Atajos</h4>
+                    <ul>
+                        <li><kbd>Ctrl + D</kbd>: Cambiar tema</li>
+                        <li><kbd>Ctrl + R</kbd>: Restablecer</li>
+                        <li><kbd>Ctrl + S</kbd>: Guardar</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Cambio de Tema Inteligente | Implementación profesional de modo claro/oscuro</p>
+                <div class="theme-info">
+                    <span id="themeInfo">Tema actual: Modo Claro | Último cambio: --</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
